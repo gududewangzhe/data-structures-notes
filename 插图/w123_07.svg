@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="360" viewBox="0 0 920 360">
+<defs>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0ca678"/>
+  </marker>
+</defs>
+<style>
+  text { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; fill: #172b4d; font-size: 15px; text-anchor: middle; }
+  .title { font-size: 17px; font-weight: bold; fill: #0f2544; }
+  .subtitle { font-size: 15px; font-weight: bold; fill: #1d4e89; }
+  .small { font-size: 14px; fill: #334e68; }
+  .left { text-anchor: start; }
+  .box { fill: #f8fafc; stroke: #475569; stroke-width: 1.5; rx: 8; }
+  .box-ok { fill: #e6fcf5; stroke: #0ca678; stroke-width: 1.6; rx: 6; }
+  .box-bad { fill: #fde8e8; stroke: #c92a2a; stroke-width: 1.6; rx: 6; }
+  .node { fill: #ffffff; stroke: #2672b8; stroke-width: 2; }
+  .edge { stroke: #0ca678; stroke-width: 2.2; fill: none; }
+</style>
+
+<!-- Left: Binary Tree Preorder vs Graph DFS -->
+<g transform="translate(20, 20)">
+  <text class="title" x="205" y="20">二叉树先序遍历 vs 图深度优先搜索（DFS）</text>
+
+  <rect class="box" x="10" y="42" width="390" height="278"/>
+
+  <!-- Small tree diagram -->
+  <line class="edge" x1="115" y1="88" x2="72" y2="122" marker-end="url(#arr-g)"/>
+  <line class="edge" x1="115" y1="88" x2="158" y2="122" marker-end="url(#arr-g)"/>
+  <circle class="node" cx="115" cy="76" r="16"/><text x="115" y="81">根</text>
+  <circle class="node" cx="62" cy="136" r="16"/><text x="62" y="141">左</text>
+  <circle class="node" cx="168" cy="136" r="16"/><text x="168" y="141">右</text>
+  <text class="small" x="115" y="176">先序：根 → 左子树 → 右子树</text>
+
+  <!-- Arrow between tree and graph -->
+  <text class="subtitle" x="210" y="112">推广</text>
+  <line x1="188" y1="120" x2="232" y2="120" stroke="#0ca678" stroke-width="2.4" marker-end="url(#arr-g)"/>
+
+  <!-- Small graph info -->
+  <text class="subtitle left" x="242" y="82">图 DFS 多的三件事：</text>
+  <text class="small left" x="242" y="108">1. 有环 → 必须 visited[]</text>
+  <text class="small left" x="242" y="134">2. 无固定根 → 须指定 v0</text>
+  <text class="small left" x="242" y="160">3. 不连通 → 须外层循环</text>
+
+  <line x1="25" y1="195" x2="385" y2="195" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text class="subtitle left" x="28" y="222">代码结构完全同构：</text>
+  <text class="small left" x="28" y="250">• 二叉树：visit(T); PreOrder(T-&gt;lchild); PreOrder(T-&gt;rchild);</text>
+  <text class="small left" x="28" y="276">• 图 DFS：visited[i]=1; visit(i); 对每个未访问邻接点 w 递归 DFS(w)</text>
+  <text class="small left" x="28" y="302">• 树的先根遍历，本质就是「无环连通图从根出发的 DFS」</text>
+</g>
+
+<!-- Right: Quiz decision rule -->
+<g transform="translate(460, 20)">
+  <text class="title" x="220" y="20">合法 DFS 序列的「两条判定铁律」</text>
+
+  <rect class="box-ok" x="15" y="45" width="410" height="125"/>
+  <text class="subtitle left" x="32" y="74">铁律 1：有路必进（一条道走到黑）</text>
+  <text class="small left" x="32" y="102">只要当前顶点 u 还有未被访问的邻接点，</text>
+  <text class="small left" x="32" y="127">下一步就必须直接走进其中之一，绝不能跳到非邻接点，</text>
+  <text class="small left" x="32" y="152">也不能在没走绝前就提前退回上一层。</text>
+
+  <rect class="box-bad" x="15" y="190" width="410" height="130"/>
+  <text class="subtitle left" x="32" y="219">铁律 2：绝路必回（只能原路按栈回溯）</text>
+  <text class="small left" x="32" y="247">随堂错题常见两类错误：</text>
+  <text class="small left" x="32" y="273">• 强行跨边跳转（例如两顶点之间无边却直接相连）；</text>
+  <text class="small left" x="32" y="299">• 跨层乱序回退（例如 E 尚有邻接点未走完却先跳去无关点）。</text>
+</g>
+</svg>

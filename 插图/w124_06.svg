@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="410" viewBox="0 0 920 410">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a607a"/>
+  </marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1c7ed6"/>
+  </marker>
+  <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b8a3e"/>
+  </marker>
+  <marker id="arrow-hi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#d9534f"/>
+  </marker>
+</defs>
+<style>
+  text { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; fill: #172b4d; font-size: 14px; text-anchor: middle; }
+  .title { font-size: 17px; font-weight: bold; fill: #0f2544; }
+  .subtitle { font-size: 15px; font-weight: bold; fill: #1d4e89; }
+  .label { font-size: 14px; fill: #172b4d; }
+  .bold { font-size: 14px; font-weight: bold; fill: #0f2544; }
+  .left { text-anchor: start; }
+  .edge { stroke: #4a607a; stroke-width: 2; fill: none; }
+  .edge-blue { stroke: #1c7ed6; stroke-width: 2.2; fill: none; }
+  .edge-ok { stroke: #2b8a3e; stroke-width: 2.5; fill: none; }
+  .edge-hi { stroke: #d9534f; stroke-width: 2.5; fill: none; }
+  .edge-dash { stroke: #829ab1; stroke-width: 1.8; stroke-dasharray: 5,4; fill: none; }
+  .node { fill: #ffffff; stroke: #2672b8; stroke-width: 2; }
+  .node-hi { fill: #fff3cd; stroke: #d97706; stroke-width: 2.2; }
+  .node-ok { fill: #e6fcf5; stroke: #0ca678; stroke-width: 2.2; }
+  .node-blue { fill: #e7f5ff; stroke: #1c7ed6; stroke-width: 2.2; }
+  .node-bad { fill: #fde8e8; stroke: #c92a2a; stroke-width: 2.2; }
+  .box { fill: #f8fafc; stroke: #334e68; stroke-width: 1.5; }
+  .box-blue { fill: #e7f5ff; stroke: #1c7ed6; stroke-width: 1.8; }
+  .box-ok { fill: #ebfbee; stroke: #2b8a3e; stroke-width: 1.8; }
+  .box-warn { fill: #fff4e6; stroke: #d9480f; stroke-width: 1.8; }
+</style>
+
+  <rect class="box" x="14" y="14" width="276" height="382" rx="10"/>
+  <text class="title" x="152" y="42">1. 原无权连通图（6 顶点）</text>
+  <line class="edge" x1="152" y1="90" x2="82" y2="165"/>
+  <line class="edge" x1="152" y1="90" x2="222" y2="165"/>
+  <line class="edge" x1="82" y1="165" x2="82" y2="255"/>
+  <line class="edge" x1="82" y1="165" x2="222" y2="255"/>
+  <line class="edge" x1="222" y1="165" x2="222" y2="255"/>
+  <line class="edge" x1="82" y1="255" x2="152" y2="325"/>
+  <line class="edge" x1="222" y1="255" x2="152" y2="325"/>
+  <circle class="node-hi" cx="152" cy="90" r="16"/><text class="bold" x="152" y="95">v0</text>
+  <circle class="node" cx="82" cy="165" r="16"/><text class="bold" x="82" y="170">v1</text>
+  <circle class="node" cx="222" cy="165" r="16"/><text class="bold" x="222" y="170">v2</text>
+  <circle class="node" cx="82" cy="255" r="16"/><text class="bold" x="82" y="260">v3</text>
+  <circle class="node" cx="222" cy="255" r="16"/><text class="bold" x="222" y="260">v4</text>
+  <circle class="node" cx="152" cy="325" r="16"/><text class="bold" x="152" y="330">v5</text>
+  <text class="label" x="152" y="372">存在交叉边与多条路径</text>
+
+  <rect class="box" x="306" y="14" width="296" height="382" rx="10"/>
+  <text class="title" x="454" y="42">2. DFS 生成树（瘦高型）</text>
+  <!-- non-tree edges -->
+  <line class="edge-dash" x1="454" y1="90" x2="524" y2="165"/>
+  <line class="edge-dash" x1="384" y1="165" x2="524" y2="255"/>
+  <!-- tree edges -->
+  <line class="edge-hi" x1="443" y1="102" x2="395" y2="153" marker-end="url(#arrow-hi)"/>
+  <line class="edge-hi" x1="384" y1="181" x2="384" y2="239" marker-end="url(#arrow-hi)"/>
+  <line class="edge-hi" x1="395" y1="266" x2="443" y2="314" marker-end="url(#arrow-hi)"/>
+  <line class="edge-hi" x1="465" y1="314" x2="513" y2="266" marker-end="url(#arrow-hi)"/>
+  <line class="edge-hi" x1="524" y1="239" x2="524" y2="181" marker-end="url(#arrow-hi)"/>
+  <circle class="node-hi" cx="454" cy="90" r="16"/><text class="bold" x="454" y="95">v0</text>
+  <circle class="node-bad" cx="384" cy="165" r="16"/><text class="bold" x="384" y="170">v1</text>
+  <circle class="node-bad" cx="524" cy="165" r="16"/><text class="bold" x="524" y="170">v2</text>
+  <circle class="node-bad" cx="384" cy="255" r="16"/><text class="bold" x="384" y="260">v3</text>
+  <circle class="node-bad" cx="524" cy="255" r="16"/><text class="bold" x="524" y="260">v4</text>
+  <circle class="node-bad" cx="454" cy="325" r="16"/><text class="bold" x="454" y="330">v5</text>
+  <text class="label" x="454" y="362">树路：v0→v1→v3→v5→v4→v2</text>
+  <text class="label" x="454" y="384">树上到 v2 竟需 5 边（非最短）</text>
+
+  <rect class="box" x="618" y="14" width="288" height="382" rx="10"/>
+  <text class="title" x="762" y="42">3. BFS 生成树（矮胖最短路）</text>
+  <line class="edge-dash" x1="692" y1="165" x2="832" y2="255"/>
+  <line class="edge-dash" x1="832" y1="255" x2="762" y2="325"/>
+  <line class="edge-ok" x1="751" y1="102" x2="703" y2="153" marker-end="url(#arrow-ok)"/>
+  <line class="edge-ok" x1="773" y1="102" x2="821" y2="153" marker-end="url(#arrow-ok)"/>
+  <line class="edge-ok" x1="692" y1="181" x2="692" y2="239" marker-end="url(#arrow-ok)"/>
+  <line class="edge-ok" x1="832" y1="181" x2="832" y2="239" marker-end="url(#arrow-ok)"/>
+  <line class="edge-ok" x1="703" y1="266" x2="751" y2="314" marker-end="url(#arrow-ok)"/>
+  <circle class="node-hi" cx="762" cy="90" r="16"/><text class="bold" x="762" y="95">v0</text>
+  <circle class="node-ok" cx="692" cy="165" r="16"/><text class="bold" x="692" y="170">v1</text>
+  <circle class="node-ok" cx="832" cy="165" r="16"/><text class="bold" x="832" y="170">v2</text>
+  <circle class="node-blue" cx="692" cy="255" r="16"/><text class="bold" x="692" y="260">v3</text>
+  <circle class="node-blue" cx="832" cy="255" r="16"/><text class="bold" x="832" y="260">v4</text>
+  <circle class="node" cx="762" cy="325" r="16"/><text class="bold" x="762" y="330">v5</text>
+  <text class="label left" x="630" y="95" style="fill:#b45309;">d=0</text>
+  <text class="label left" x="630" y="170" style="fill:#2b8a3e;">d=1</text>
+  <text class="label left" x="630" y="260" style="fill:#1864ab;">d=2</text>
+  <text class="label left" x="630" y="330">d=3</text>
+  <text class="label" x="762" y="362">树路到 v2 仅 1 边，到 v5 仅 3 边</text>
+  <text class="label" x="762" y="384">层号 d 即无权图最少边数</text>
+
+</svg>

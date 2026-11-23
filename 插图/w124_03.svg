@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="470" viewBox="0 0 940 470">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a607a"/>
+  </marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1c7ed6"/>
+  </marker>
+  <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b8a3e"/>
+  </marker>
+  <marker id="arrow-hi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#d9534f"/>
+  </marker>
+</defs>
+<style>
+  text { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; fill: #172b4d; font-size: 14px; text-anchor: middle; }
+  .title { font-size: 17px; font-weight: bold; fill: #0f2544; }
+  .subtitle { font-size: 15px; font-weight: bold; fill: #1d4e89; }
+  .label { font-size: 14px; fill: #172b4d; }
+  .bold { font-size: 14px; font-weight: bold; fill: #0f2544; }
+  .left { text-anchor: start; }
+  .edge { stroke: #4a607a; stroke-width: 2; fill: none; }
+  .edge-blue { stroke: #1c7ed6; stroke-width: 2.2; fill: none; }
+  .edge-ok { stroke: #2b8a3e; stroke-width: 2.5; fill: none; }
+  .edge-hi { stroke: #d9534f; stroke-width: 2.5; fill: none; }
+  .edge-dash { stroke: #829ab1; stroke-width: 1.8; stroke-dasharray: 5,4; fill: none; }
+  .node { fill: #ffffff; stroke: #2672b8; stroke-width: 2; }
+  .node-hi { fill: #fff3cd; stroke: #d97706; stroke-width: 2.2; }
+  .node-ok { fill: #e6fcf5; stroke: #0ca678; stroke-width: 2.2; }
+  .node-blue { fill: #e7f5ff; stroke: #1c7ed6; stroke-width: 2.2; }
+  .node-bad { fill: #fde8e8; stroke: #c92a2a; stroke-width: 2.2; }
+  .box { fill: #f8fafc; stroke: #334e68; stroke-width: 1.5; }
+  .box-blue { fill: #e7f5ff; stroke: #1c7ed6; stroke-width: 1.8; }
+  .box-ok { fill: #ebfbee; stroke: #2b8a3e; stroke-width: 1.8; }
+  .box-warn { fill: #fff4e6; stroke: #d9480f; stroke-width: 1.8; }
+</style>
+
+  <rect class="box" x="14" y="14" width="320" height="442" rx="10"/>
+  <text class="title" x="174" y="42">10 顶点字母图（出发点 A）</text>
+  <line class="edge" x1="174" y1="90" x2="80" y2="165"/>
+  <line class="edge" x1="174" y1="90" x2="174" y2="165"/>
+  <line class="edge" x1="174" y1="90" x2="268" y2="165"/>
+  <line class="edge" x1="80" y1="165" x2="52" y2="255"/>
+  <line class="edge" x1="80" y1="165" x2="112" y2="255"/>
+  <line class="edge" x1="174" y1="165" x2="174" y2="255"/>
+  <line class="edge" x1="268" y1="165" x2="268" y2="255"/>
+  <line class="edge" x1="52" y1="255" x2="112" y2="345"/>
+  <line class="edge" x1="174" y1="255" x2="112" y2="345"/>
+  <line class="edge" x1="268" y1="255" x2="268" y2="345"/>
+  <circle class="node-hi" cx="174" cy="90" r="16"/><text class="bold" x="174" y="95">A</text>
+  <circle class="node-blue" cx="80" cy="165" r="16"/><text class="bold" x="80" y="170">B</text>
+  <circle class="node-blue" cx="174" cy="165" r="16"/><text class="bold" x="174" y="170">C</text>
+  <circle class="node-blue" cx="268" cy="165" r="16"/><text class="bold" x="268" y="170">D</text>
+  <circle class="node-ok" cx="52" cy="255" r="16"/><text class="bold" x="52" y="260">J</text>
+  <circle class="node-ok" cx="112" cy="255" r="16"/><text class="bold" x="112" y="260">I</text>
+  <circle class="node-ok" cx="174" cy="255" r="16"/><text class="bold" x="174" y="260">F</text>
+  <circle class="node-ok" cx="268" cy="255" r="16"/><text class="bold" x="268" y="260">E</text>
+  <circle class="node" cx="112" cy="345" r="16"/><text class="bold" x="112" y="350">H</text>
+  <circle class="node" cx="268" cy="345" r="16"/><text class="bold" x="268" y="350">G</text>
+  <text class="label" x="174" y="395">规则：先访问（置visited=1）</text>
+  <text class="label" x="174" y="422">再入队列「泳道」</text>
+
+  <rect class="box" x="350" y="14" width="576" height="442" rx="10"/>
+  <text class="title" x="638" y="42">队列「泳道」与输出序列逐轮快照</text>
+  <!-- table header -->
+  <rect class="box-blue" x="366" y="60" width="544" height="32"/>
+  <text class="bold" x="410" y="81">步序</text>
+  <text class="bold" x="495" y="81">队首出队 p</text>
+  <text class="bold" x="645" y="81">访问并入队（未访邻接点）</text>
+  <text class="bold" x="835" y="81">操作后队列</text>
+
+  <line class="edge" x1="366" y1="124" x2="910" y2="124"/>
+  <text class="label" x="410" y="113">0</text><text class="label" x="495" y="113">出发点 A</text><text class="label" x="645" y="113">访问 A 入队</text><text class="bold" x="835" y="113">[A]</text>
+
+  <line class="edge" x1="366" y1="156" x2="910" y2="156"/>
+  <text class="label" x="410" y="145">1</text><text class="bold" x="495" y="145">p = A</text><text class="label" x="645" y="145">访问 B, C, D 并入队</text><text class="bold" x="835" y="145">[B, C, D]</text>
+
+  <line class="edge" x1="366" y1="188" x2="910" y2="188"/>
+  <text class="label" x="410" y="177">2</text><text class="bold" x="495" y="177">p = B</text><text class="label" x="645" y="177">跳 A，访问 J, I 并入队</text><text class="bold" x="835" y="177">[C, D, J, I]</text>
+
+  <line class="edge" x1="366" y1="220" x2="910" y2="220"/>
+  <text class="label" x="410" y="209">3</text><text class="bold" x="495" y="209">p = C</text><text class="label" x="645" y="209">跳 A，访问 F 并入队</text><text class="bold" x="835" y="209">[D, J, I, F]</text>
+
+  <line class="edge" x1="366" y1="252" x2="910" y2="252"/>
+  <text class="label" x="410" y="241">4</text><text class="bold" x="495" y="241">p = D</text><text class="label" x="645" y="241">跳 A，访问 E 并入队</text><text class="bold" x="835" y="241">[J, I, F, E]</text>
+
+  <line class="edge" x1="366" y1="284" x2="910" y2="284"/>
+  <text class="label" x="410" y="273">5</text><text class="bold" x="495" y="273">p = J</text><text class="label" x="645" y="273">跳 B，访问 H 并入队</text><text class="bold" x="835" y="273">[I, F, E, H]</text>
+
+  <line class="edge" x1="366" y1="316" x2="910" y2="316"/>
+  <text class="label" x="410" y="305">6-7</text><text class="bold" x="495" y="305">p = I, F</text><text class="label" x="645" y="305">邻接点均已访，无新入队</text><text class="bold" x="835" y="305">[E, H]</text>
+
+  <line class="edge" x1="366" y1="348" x2="910" y2="348"/>
+  <text class="label" x="410" y="337">8</text><text class="bold" x="495" y="337">p = E</text><text class="label" x="645" y="337">跳 D，访问 G 并入队</text><text class="bold" x="835" y="337">[H, G]</text>
+
+  <line class="edge" x1="366" y1="380" x2="910" y2="380"/>
+  <text class="label" x="410" y="369">9-10</text><text class="bold" x="495" y="369">p = H, G</text><text class="label" x="645" y="369">无未访邻接点，队空结束</text><text class="bold" x="835" y="369">[空]</text>
+
+  <rect class="box-ok" x="366" y="394" width="544" height="44" rx="8"/>
+  <text class="subtitle" x="638" y="421">最终广度优先遍历序列：A → B → C → D → J → I → F → E → H → G</text>
+
+</svg>

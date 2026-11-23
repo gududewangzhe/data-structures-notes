@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="350" viewBox="0 0 920 350">
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1c7ed6"/>
+  </marker>
+</defs>
+<style>
+  text { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; fill: #172b4d; font-size: 15px; text-anchor: middle; }
+  .title { font-size: 17px; font-weight: bold; fill: #0f2544; }
+  .subtitle { font-size: 15px; font-weight: bold; fill: #1d4e89; }
+  .small { font-size: 14px; fill: #334e68; }
+  .left { text-anchor: start; }
+  .node { fill: #fff3cd; stroke: #d97706; stroke-width: 2.2; }
+  .node-start { fill: #e6fcf5; stroke: #0ca678; stroke-width: 2.4; }
+  .edge { stroke: #1c7ed6; stroke-width: 2.4; fill: none; }
+  .stack-box { fill: #fde8e8; stroke: #c92a2a; stroke-width: 1.6; rx: 4; }
+  .card { fill: #f8fafc; stroke: #475569; stroke-width: 1.5; rx: 8; }
+  .card-hi { fill: #e7f5ff; stroke: #1c7ed6; stroke-width: 1.8; rx: 8; }
+</style>
+
+<!-- Left: Worst case stack depth = n -->
+<g transform="translate(20, 20)">
+  <text class="title" x="200" y="20">最坏空间情形：n 个顶点排成单链，栈深达 n</text>
+
+  <!-- Chain graph -->
+  <line class="edge" x1="70" y1="85" x2="122" y2="85" marker-end="url(#arr-b)"/>
+  <line class="edge" x1="162" y1="85" x2="214" y2="85" marker-end="url(#arr-b)"/>
+  <line class="edge" x1="254" y1="85" x2="306" y2="85" marker-end="url(#arr-b)"/>
+  <circle class="node-start" cx="50" cy="85" r="20"/><text x="50" y="90">v1</text>
+  <circle class="node" cx="142" cy="85" r="20"/><text x="142" y="90">v2</text>
+  <circle class="node" cx="234" cy="85" r="20"/><text x="234" y="90">v3</text>
+  <text class="subtitle" x="280" y="90">…</text>
+  <circle class="node" cx="330" cy="85" r="20"/><text x="330" y="90">vn</text>
+
+  <!-- Stack pile -->
+  <text class="subtitle" x="200" y="138">此时同时存活的递归栈帧（尚未触底回退）：</text>
+  <rect class="stack-box" x="70" y="152" width="260" height="30"/><text class="small" x="200" y="172">栈顶：DFS(vn)（第 n 层）</text>
+  <rect class="stack-box" x="70" y="186" width="260" height="30"/><text class="small" x="200" y="206">…… 中间共 n - 2 层同时挂起 ……</text>
+  <rect class="stack-box" x="70" y="220" width="260" height="30"/><text class="small" x="200" y="240">DFS(v2)（第 2 层）</text>
+  <rect class="stack-box" x="70" y="254" width="260" height="30"/><text class="small" x="200" y="274">栈底：DFS(v1)（第 1 层）</text>
+
+  <text class="small" x="200" y="308">辅助空间 = visited[n] O(n) ＋ 最坏栈深 O(n) = O(n)</text>
+</g>
+
+<!-- Divider -->
+<line x1="435" y1="20" x2="435" y2="330" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5"/>
+
+<!-- Right: Complexity comparison -->
+<g transform="translate(460, 20)">
+  <text class="title" x="220" y="20">DFS 时间与空间复杂度总览</text>
+
+  <rect class="card" x="10" y="45" width="420" height="115"/>
+  <text class="subtitle left" x="26" y="72">1. 邻接矩阵存储（二维数组）</text>
+  <text class="small left" x="26" y="100">• 时间复杂度：O(n²) — 每个顶点均须扫描整行 n 列</text>
+  <text class="small left" x="26" y="126">• 辅助空间：O(n) — visited 数组 ＋ 递归／显式栈（图另占 O(n²)）</text>
+  <text class="small left" x="26" y="148">• 适用：稠密图（e 接近 n²）或顶点数较小</text>
+
+  <rect class="card-hi" x="10" y="178" width="420" height="125"/>
+  <text class="subtitle left" x="26" y="205">2. 邻接表存储（表头数组 ＋ 边链表）</text>
+  <text class="small left" x="26" y="233">• 时间复杂度：O(n + e) — 访问 n 个顶点 ＋ 扫描 e/2e 个表结点</text>
+  <text class="small left" x="26" y="259">• 辅助空间：O(n) — visited 数组 ＋ 最坏深度 n 的栈</text>
+  <text class="small left" x="26" y="285">• 适用：稀疏图（e 远小于 n²），实际工程最常用</text>
+</g>
+</svg>

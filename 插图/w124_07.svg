@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="340" viewBox="0 0 880 340">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a607a"/>
+  </marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1c7ed6"/>
+  </marker>
+  <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b8a3e"/>
+  </marker>
+  <marker id="arrow-hi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#d9534f"/>
+  </marker>
+</defs>
+<style>
+  text { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; fill: #172b4d; font-size: 14px; text-anchor: middle; }
+  .title { font-size: 17px; font-weight: bold; fill: #0f2544; }
+  .subtitle { font-size: 15px; font-weight: bold; fill: #1d4e89; }
+  .label { font-size: 14px; fill: #172b4d; }
+  .bold { font-size: 14px; font-weight: bold; fill: #0f2544; }
+  .left { text-anchor: start; }
+  .edge { stroke: #4a607a; stroke-width: 2; fill: none; }
+  .edge-blue { stroke: #1c7ed6; stroke-width: 2.2; fill: none; }
+  .edge-ok { stroke: #2b8a3e; stroke-width: 2.5; fill: none; }
+  .edge-hi { stroke: #d9534f; stroke-width: 2.5; fill: none; }
+  .edge-dash { stroke: #829ab1; stroke-width: 1.8; stroke-dasharray: 5,4; fill: none; }
+  .node { fill: #ffffff; stroke: #2672b8; stroke-width: 2; }
+  .node-hi { fill: #fff3cd; stroke: #d97706; stroke-width: 2.2; }
+  .node-ok { fill: #e6fcf5; stroke: #0ca678; stroke-width: 2.2; }
+  .node-blue { fill: #e7f5ff; stroke: #1c7ed6; stroke-width: 2.2; }
+  .node-bad { fill: #fde8e8; stroke: #c92a2a; stroke-width: 2.2; }
+  .box { fill: #f8fafc; stroke: #334e68; stroke-width: 1.5; }
+  .box-blue { fill: #e7f5ff; stroke: #1c7ed6; stroke-width: 1.8; }
+  .box-ok { fill: #ebfbee; stroke: #2b8a3e; stroke-width: 1.8; }
+  .box-warn { fill: #fff4e6; stroke: #d9480f; stroke-width: 1.8; }
+</style>
+
+  <rect class="box-blue" x="16" y="16" width="416" height="308" rx="12"/>
+  <text class="title" x="224" y="48">广度优先遍历 BFS（横向波纹）</text>
+  <line class="edge-blue" x1="36" y1="62" x2="412" y2="62"/>
+  <text class="subtitle left" x="38" y="92">1. 核心辅助结构：显式队列（FIFO）</text>
+  <text class="label left" x="58" y="116">语言不自动托管，需自管 front 与 rear</text>
+  <text class="subtitle left" x="38" y="148">2. 控制流特征：逐层扩展，无回溯</text>
+  <text class="label left" x="58" y="172">先扫完当前层，再推进下一层</text>
+  <text class="subtitle left" x="38" y="204">3. 时空代价：时间同阶，空间看队列宽度</text>
+  <text class="label left" x="58" y="228">邻接表 O(n+e) / 矩阵 O(n²)；空间最坏 O(n)</text>
+  <text class="subtitle left" x="38" y="260">4. 典型用途：无权最短路径、按层扩散</text>
+  <text class="label left" x="58" y="284">BFS 生成树矮胖，层深＝最少边数</text>
+
+  <rect class="box-warn" x="448" y="16" width="416" height="308" rx="12"/>
+  <text class="title" x="656" y="48">深度优先遍历 DFS（纵深点射）</text>
+  <line class="edge-hi" x1="468" y1="62" x2="844" y2="62"/>
+  <text class="subtitle left" x="470" y="92">1. 核心辅助结构：系统调用栈 / 显式栈（LIFO）</text>
+  <text class="label left" x="490" y="116">可直接写递归，语言自动管理运行栈</text>
+  <text class="subtitle left" x="470" y="148">2. 控制流特征：一条路走到黑，遇尽头回溯</text>
+  <text class="label left" x="490" y="172">类似树的先根遍历，逐个子图深潜</text>
+  <text class="subtitle left" x="470" y="204">3. 时空代价：时间同阶，空间看递归深度</text>
+  <text class="label left" x="490" y="228">邻接表 O(n+e) / 矩阵 O(n²)；空间最坏 O(n)</text>
+  <text class="subtitle left" x="470" y="260">4. 典型用途：判环、拓扑排序、连通性与回溯</text>
+  <text class="label left" x="490" y="284">DFS 生成树通常较瘦高，不保证最短边数</text>
+
+</svg>
