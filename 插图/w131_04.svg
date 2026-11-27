@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="794" viewBox="0 0 794 640" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <rect width="794" height="640" fill="#ffffff"/>
+  <text x="397" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#1a1a1a">Kruskal 算法：按权排序 + 并查集判环（独立重绘示意）</text>
+  <text x="397" y="58" text-anchor="middle" font-size="14" fill="#555">注意：Kruskal 按全图边权从小到大扫描，与起点顶点无关；同权边次序不唯一</text>
+
+  <!-- 排序表 -->
+  <g transform="translate(50,80)">
+    <text x="0" y="20" font-size="17" font-weight="bold" fill="#1a1a1a">边按权非递减排序后的考察过程</text>
+    <rect x="0" y="36" width="440" height="34" fill="#e8eef8" stroke="#9ab0cf"/>
+    <rect x="0" y="70"  width="440" height="34" fill="#eaf6ec" stroke="#9ab0cf"/>
+    <rect x="0" y="104" width="440" height="34" fill="#eaf6ec" stroke="#9ab0cf"/>
+    <rect x="0" y="138" width="440" height="34" fill="#eaf6ec" stroke="#9ab0cf"/>
+    <rect x="0" y="172" width="440" height="34" fill="#eaf6ec" stroke="#9ab0cf"/>
+    <rect x="0" y="206" width="440" height="34" fill="#fdeeee" stroke="#9ab0cf"/>
+    <rect x="0" y="240" width="440" height="34" fill="#fdeeee" stroke="#9ab0cf"/>
+    <rect x="0" y="274" width="440" height="34" fill="#eaf6ec" stroke="#9ab0cf"/>
+    <line x1="70" y1="36" x2="70" y2="308" stroke="#9ab0cf"/>
+    <line x1="180" y1="36" x2="180" y2="308" stroke="#9ab0cf"/>
+    <text x="35" y="58" text-anchor="middle" font-size="15" font-weight="bold">次序</text>
+    <text x="125" y="58" text-anchor="middle" font-size="15" font-weight="bold">边（权）</text>
+    <text x="310" y="58" text-anchor="middle" font-size="15" font-weight="bold">判定与理由</text>
+    <text x="35" y="92"  text-anchor="middle" font-size="15">1</text><text x="125" y="92" text-anchor="middle" font-size="15">16（1）</text><text x="310" y="92"  text-anchor="middle" font-size="15" fill="#2e6b40">接受：两端属不同集合</text>
+    <text x="35" y="126" text-anchor="middle" font-size="15">2</text><text x="125" y="126" text-anchor="middle" font-size="15">34（1）</text><text x="310" y="126" text-anchor="middle" font-size="15" fill="#2e6b40">接受：两端属不同集合</text>
+    <text x="35" y="160" text-anchor="middle" font-size="15">3</text><text x="125" y="160" text-anchor="middle" font-size="15">26（2）</text><text x="310" y="160" text-anchor="middle" font-size="15" fill="#2e6b40">接受：两端属不同集合</text>
+    <text x="35" y="194" text-anchor="middle" font-size="15">4</text><text x="125" y="194" text-anchor="middle" font-size="15">35（2）</text><text x="310" y="194" text-anchor="middle" font-size="15" fill="#2e6b40">接受：两端属不同集合</text>
+    <text x="35" y="228" text-anchor="middle" font-size="15">5</text><text x="125" y="228" text-anchor="middle" font-size="15">45（2）</text><text x="310" y="228" text-anchor="middle" font-size="15" fill="#b03030">拒绝：4、5 已连通，成环</text>
+    <text x="35" y="262" text-anchor="middle" font-size="15">6</text><text x="125" y="262" text-anchor="middle" font-size="15">12（3）</text><text x="310" y="262" text-anchor="middle" font-size="15" fill="#b03030">拒绝：1、2 已连通，成环</text>
+    <text x="35" y="296" text-anchor="middle" font-size="15">7</text><text x="125" y="296" text-anchor="middle" font-size="15">56（4）</text><text x="310" y="296" text-anchor="middle" font-size="15" fill="#2e6b40">接受：第 5 条边，选满结束</text>
+  </g>
+
+  <!-- 同权说明 -->
+  <rect x="50" y="410" width="440" height="96" rx="8" fill="#fdf8ec" stroke="#c8a44a"/>
+  <text x="270" y="438" text-anchor="middle" font-size="15" font-weight="bold" fill="#8a6d1f">关于 35（2）与 45（2）的同权并列</text>
+  <text x="270" y="462" text-anchor="middle" font-size="14" fill="#555">若排序时 45 排在 35 之前，则接受 45、拒绝 35，</text>
+  <text x="270" y="484" text-anchor="middle" font-size="14" fill="#555">最终 MST 权值和不变；同权边的取舍顺序只影响等价解的选择</text>
+
+  <!-- 右侧 MST 结果图 -->
+  <g transform="translate(530,90)">
+    <text x="120" y="20" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a1a">得到的生成树</text>
+    <g stroke="#2e6b40" stroke-width="2.5">
+      <line x1="45" y1="75" x2="95" y2="55"/>
+      <line x1="160" y1="55" x2="95" y2="55"/>
+      <line x1="95" y1="55" x2="130" y2="75"/>
+      <line x1="225" y1="92" x2="130" y2="75"/>
+      <line x1="225" y1="92" x2="98" y2="118"/>
+    </g>
+    <g font-size="14" fill="#2e6b40" text-anchor="middle">
+      <text x="66" y="58">1</text><text x="130" y="48">2</text>
+      <text x="196" y="86">2</text><text x="162" y="132">1</text><text x="109" y="98">4</text>
+    </g>
+    <g fill="#fff" stroke="#2a4d7f" stroke-width="2">
+      <circle cx="45" cy="78" r="15"/><circle cx="95" cy="55" r="15"/>
+      <circle cx="160" cy="55" r="15"/><circle cx="225" cy="92" r="15"/>
+      <circle cx="130" cy="75" r="15"/><circle cx="98" cy="118" r="15"/>
+    </g>
+    <g font-size="15" font-weight="bold" text-anchor="middle">
+      <text x="45" y="83">1</text><text x="95" y="60">6</text><text x="160" y="60">2</text>
+      <text x="225" y="97">3</text><text x="130" y="80">5</text><text x="98" y="123">4</text>
+    </g>
+    <rect x="10" y="160" width="230" height="76" rx="8" fill="#f4f9f4" stroke="#5aa06a"/>
+    <text x="125" y="188" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e6b40">边集 {16, 34, 26, 35, 56}</text>
+    <text x="125" y="214" text-anchor="middle" font-size="15" fill="#2e6b40">权值和 = 1+1+2+2+4 = 10</text>
+    <text x="125" y="262" text-anchor="middle" font-size="14" fill="#555">共 6 个顶点、5 条边</text>
+  </g>
+  <text x="397" y="560" text-anchor="middle" font-size="14" fill="#777">切勿表述为“从某顶点出发”——那是 Prim；Kruskal 全程只看边。</text>
+  <text x="397" y="584" text-anchor="middle" font-size="14" fill="#777">教学重绘：判定过程据边集推演可核，非课堂原PPT。</text>
+</svg>
