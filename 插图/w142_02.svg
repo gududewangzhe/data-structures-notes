@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="794" viewBox="0 0 794 450" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2a4d7f"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c03030"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e6b40"/>
+    </marker>
+  </defs>
+  <rect width="794" height="450" fill="#ffffff"/>
+  <text x="397" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#1a1a1a">表头 index 域改造与双栈共享存储管理机制</text>
+  <text x="397" y="54" text-anchor="middle" font-size="13" fill="#555">用 top1、top2 两个栈顶变量，让“拓扑栈”与“逆拓扑栈”安全复用同一表头数组的 index 域</text>
+
+  <!-- 顶部：index 域的三重身份 -->
+  <rect x="24" y="70" width="746" height="80" rx="8" fill="#f4f8ff" stroke="#7a9cc6" stroke-width="1.4"/>
+  <text x="397" y="94" text-anchor="middle" font-size="15" font-weight="bold" fill="#2a4d7f">为何将表头字段由 indegree 改名为 index（索引域）？</text>
+  <text x="44" y="118" font-size="13" fill="#333">① 建表与拓扑前：存放顶点入度（indegree &gt; 0）</text>
+  <text x="404" y="118" font-size="13" fill="#2e6b40">② 入度减为 0 时：串联入【拓扑栈 top1】</text>
+  <text x="44" y="138" font-size="13" fill="#c03030">③ 从 top1 弹出后：立即复用该空位，压入【逆拓扑栈 top2】</text>
+  <text x="404" y="138" font-size="13" fill="#555">（一个顶点绝不同时存在于两栈，故永不冲突！）</text>
+
+  <!-- 左下：正向拓扑与入栈转移示意图 -->
+  <rect x="24" y="166" width="380" height="252" rx="10" fill="#fafcff" stroke="#7a9cc6" stroke-width="1.5"/>
+  <text x="214" y="192" text-anchor="middle" font-size="15" font-weight="bold" fill="#2a4d7f">某时刻的双栈共存状态（例：已弹出 v₁, v₃）</text>
+
+  <g font-size="13" text-anchor="middle">
+    <rect x="44" y="206" width="84" height="26" rx="5" fill="#e6f5ea" stroke="#2e6b40" stroke-width="1.5"/>
+    <text x="86" y="224" font-weight="bold" fill="#2e6b40">top1 = 2</text>
+
+    <rect x="44" y="346" width="84" height="26" rx="5" fill="#fff3f3" stroke="#c03030" stroke-width="1.5"/>
+    <text x="86" y="364" font-weight="bold" fill="#c03030">top2 = 3</text>
+
+    <text x="160" y="220" font-weight="bold" fill="#555">下标</text>
+    <text x="210" y="220" font-weight="bold" fill="#2a4d7f">vertex</text>
+    <text x="308" y="220" font-weight="bold" fill="#333">index（当前角色）</text>
+
+    <!-- 1 -->
+    <text x="160" y="248" fill="#c03030" font-weight="bold">1</text>
+    <rect x="184" y="232" width="52" height="26" fill="#fff3f3" stroke="#c03030"/>
+    <text x="210" y="250" font-weight="bold">v₁</text>
+    <rect x="236" y="232" width="150" height="26" fill="#fff3f3" stroke="#c03030"/>
+    <text x="311" y="250" fill="#c03030">0（在 top2 栈底）</text>
+
+    <!-- 2 -->
+    <text x="160" y="278" fill="#2e6b40" font-weight="bold">2</text>
+    <rect x="184" y="262" width="52" height="26" fill="#e6f5ea" stroke="#2e6b40"/>
+    <text x="210" y="280" font-weight="bold">v₂</text>
+    <rect x="236" y="262" width="150" height="26" fill="#e6f5ea" stroke="#2e6b40"/>
+    <text x="311" y="280" fill="#2e6b40">0（在 top1 待弹出）</text>
+
+    <!-- 3 -->
+    <text x="160" y="308" fill="#c03030" font-weight="bold">3</text>
+    <rect x="184" y="292" width="52" height="26" fill="#fff3f3" stroke="#c03030"/>
+    <text x="210" y="310" font-weight="bold">v₃</text>
+    <rect x="236" y="292" width="150" height="26" fill="#fff3f3" stroke="#c03030"/>
+    <text x="311" y="310" fill="#c03030">1（在 top2 指向 v₁）</text>
+
+    <!-- 4 -->
+    <text x="160" y="338" fill="#555">4</text>
+    <rect x="184" y="322" width="52" height="26" fill="#fff" stroke="#888"/>
+    <text x="210" y="340">v₄</text>
+    <rect x="236" y="322" width="150" height="26" fill="#fff" stroke="#888"/>
+    <text x="311" y="340" fill="#555">1（入度剩余 1）</text>
+
+    <!-- 5 -->
+    <text x="160" y="368" fill="#555">5</text>
+    <rect x="184" y="352" width="52" height="26" fill="#fff" stroke="#888"/>
+    <text x="210" y="370">v₅</text>
+    <rect x="236" y="352" width="150" height="26" fill="#fff" stroke="#888"/>
+    <text x="311" y="370" fill="#555">1（入度剩余 1）</text>
+
+    <!-- 6 -->
+    <text x="160" y="398" fill="#555">6</text>
+    <rect x="184" y="382" width="52" height="26" fill="#fff" stroke="#888"/>
+    <text x="210" y="400">v₆</text>
+    <rect x="236" y="382" width="150" height="26" fill="#fff" stroke="#888"/>
+    <text x="311" y="400" fill="#555">3（入度剩余 3）</text>
+
+    <path d="M 86 232 L 86 275 L 146 275" stroke="#2e6b40" stroke-width="1.8" fill="none" marker-end="url(#arr-g)"/>
+    <path d="M 86 346 L 86 305 L 146 305" stroke="#c03030" stroke-width="1.8" fill="none" marker-end="url(#arr-r)"/>
+  </g>
+
+  <!-- 右下：双栈代码操作 -->
+  <rect x="424" y="166" width="346" height="252" rx="10" fill="#f2fbf4" stroke="#5aa06a" stroke-width="1.5"/>
+  <text x="597" y="192" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e6b40">双栈流转的极简代码（仅增加两个指针）</text>
+
+  <rect x="442" y="208" width="310" height="94" rx="8" fill="#fff" stroke="#2e6b40" stroke-width="1.2"/>
+  <text x="597" y="230" text-anchor="middle" font-size="13" font-weight="bold" fill="#2e6b40">正向阶段：从 top1 弹出并立即压入 top2</text>
+  <text x="458" y="254" font-size="12.5" font-family="'Consolas','Courier New',monospace" fill="#1a1a1a">u = top1; top1 = A[top1].index;</text>
+  <text x="458" y="274" font-size="12.5" font-family="'Consolas','Courier New',monospace" fill="#c03030">A[u].index = top2; top2 = u;</text>
+  <text x="458" y="294" font-size="12" fill="#555">当 k 入度减为 0：A[k].index=top1; top1=k;</text>
+
+  <rect x="442" y="314" width="310" height="90" rx="8" fill="#fff" stroke="#c03030" stroke-width="1.2"/>
+  <text x="597" y="336" text-anchor="middle" font-size="13" font-weight="bold" fill="#c03030">逆向阶段：从 top2 弹出即得逆拓扑序</text>
+  <text x="458" y="360" font-size="12.5" font-family="'Consolas','Courier New',monospace" fill="#1a1a1a">while (top2 != 0) {</text>
+  <text x="458" y="378" font-size="12.5" font-family="'Consolas','Courier New',monospace" fill="#1a1a1a">  u = top2; top2 = A[top2].index;</text>
+  <text x="458" y="396" font-size="12.5" font-family="'Consolas','Courier New',monospace" fill="#1a1a1a">  /* 扫描 A[u].link 更新 vl[u] */ }</text>
+
+  <text x="397" y="440" text-anchor="middle" font-size="12" fill="#777">拓扑栈与逆拓扑栈共享同一表头数组的 index 域，额外空间仅 top1、top2 两个变量。</text>
+</svg>

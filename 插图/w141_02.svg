@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="794" viewBox="0 0 794 460" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2a4d7f"/>
+    </marker>
+  </defs>
+  <rect width="794" height="460" fill="#ffffff"/>
+  <text x="397" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#1a1a1a">存储结构权衡与表头 indegree 改造方案</text>
+  <text x="397" y="54" text-anchor="middle" font-size="13" fill="#555">解决“邻接表找零入度难、逆邻接表删出边难、双表冗余同步难”的工程设计</text>
+
+  <!-- 上半部分：三栏对比 -->
+  <rect x="24" y="70" width="236" height="145" rx="8" fill="#fff7f5" stroke="#c9857a" stroke-width="1.5"/>
+  <text x="142" y="94" text-anchor="middle" font-size="15" font-weight="bold" fill="#9e2f25">邻接矩阵（基础版）</text>
+  <text x="38" y="120" font-size="13" fill="#333">• 找入度为 0 → 找全零列</text>
+  <text x="38" y="142" font-size="13" fill="#333">• 删出边 → 将第 u 行置零</text>
+  <text x="38" y="166" font-size="13" fill="#9e2f25">✗ 时间复杂度高达 O(n³)</text>
+  <text x="38" y="188" font-size="13" fill="#9e2f25">✗ 置零破坏原图，须备份</text>
+
+  <rect x="279" y="70" width="236" height="145" rx="8" fill="#fffaf0" stroke="#c9a55a" stroke-width="1.5"/>
+  <text x="397" y="94" text-anchor="middle" font-size="15" font-weight="bold" fill="#8a5a00">纯邻接表 vs 逆邻接表</text>
+  <text x="293" y="120" font-size="13" fill="#333">• 邻接表：删出边快，找零入度慢</text>
+  <text x="293" y="142" font-size="13" fill="#333">• 逆邻接表：判零入度快，删出边慢</text>
+  <text x="293" y="166" font-size="13" fill="#8a5a00">✗ 双表并存产生存储冗余</text>
+  <text x="293" y="188" font-size="13" fill="#8a5a00">✗ 删边时必须双向同步更新</text>
+
+  <rect x="534" y="70" width="236" height="145" rx="8" fill="#f2fbf4" stroke="#5aa06a" stroke-width="1.5"/>
+  <text x="652" y="94" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e6b40">表头改造 + 栈缓冲（选定）</text>
+  <text x="548" y="120" font-size="13" fill="#333">✓ 以邻接表为主体，O(e) 删边</text>
+  <text x="548" y="142" font-size="13" fill="#333">✓ 表头增设 indegree 统计入度</text>
+  <text x="548" y="166" font-size="13" fill="#2e6b40">✓ 栈暂存零入度候选，免复扫</text>
+  <text x="548" y="188" font-size="13" fill="#2e6b40">✓ 总时间降为 O(n + e)</text>
+
+  <!-- 下半部分：表头结构改造示意图 -->
+  <rect x="24" y="232" width="746" height="196" rx="10" fill="#f4f8ff" stroke="#7a9cc6" stroke-width="1.5"/>
+  <text x="397" y="258" text-anchor="middle" font-size="16" font-weight="bold" fill="#2a4d7f">改造后的邻接表结构：表头节点 A[1..n] + 边表节点</text>
+
+  <!-- 表头数组示意 -->
+  <g font-size="13" text-anchor="middle">
+    <text x="68" y="290" font-weight="bold" fill="#555">下标</text>
+    <text x="130" y="290" font-weight="bold" fill="#2a4d7f">vertex</text>
+    <text x="206" y="290" font-weight="bold" fill="#c03030">indegree（新增）</text>
+    <text x="292" y="290" font-weight="bold" fill="#2a4d7f">link</text>
+
+    <!-- 行1 -->
+    <text x="68" y="320" fill="#555">1</text>
+    <rect x="96" y="300" width="68" height="30" fill="#fff" stroke="#2a4d7f"/>
+    <text x="130" y="320" font-weight="bold">v₁</text>
+    <rect x="164" y="300" width="84" height="30" fill="#fff3f3" stroke="#c03030"/>
+    <text x="206" y="320" font-weight="bold" fill="#c03030">0</text>
+    <rect x="248" y="300" width="88" height="30" fill="#fff" stroke="#2a4d7f"/>
+    <text x="292" y="320" fill="#2a4d7f">•</text>
+
+    <!-- 行2 -->
+    <text x="68" y="356" fill="#555">2</text>
+    <rect x="96" y="336" width="68" height="30" fill="#fff" stroke="#2a4d7f"/>
+    <text x="130" y="356" font-weight="bold">v₂</text>
+    <rect x="164" y="336" width="84" height="30" fill="#fff3f3" stroke="#c03030"/>
+    <text x="206" y="356" font-weight="bold" fill="#c03030">1</text>
+    <rect x="248" y="336" width="88" height="30" fill="#fff" stroke="#2a4d7f"/>
+    <text x="292" y="356" fill="#2a4d7f">•</text>
+
+    <!-- 行3 -->
+    <text x="68" y="392" fill="#555">3</text>
+    <rect x="96" y="372" width="68" height="30" fill="#fff" stroke="#2a4d7f"/>
+    <text x="130" y="392" font-weight="bold">v₃</text>
+    <rect x="164" y="372" width="84" height="30" fill="#fff3f3" stroke="#c03030"/>
+    <text x="206" y="392" font-weight="bold" fill="#c03030">2</text>
+    <rect x="248" y="372" width="88" height="30" fill="#fff" stroke="#2a4d7f"/>
+    <text x="292" y="392" fill="#2a4d7f">∧</text>
+  </g>
+
+  <!-- 边表链表示意 -->
+  <g font-size="13" text-anchor="middle">
+    <line x1="302" y1="315" x2="380" y2="315" stroke="#2a4d7f" stroke-width="1.8" marker-end="url(#arr)"/>
+    <rect x="384" y="301" width="52" height="28" fill="#fff" stroke="#2a4d7f"/>
+    <text x="410" y="320" font-weight="bold">2</text>
+    <rect x="436" y="301" width="44" height="28" fill="#fff" stroke="#2a4d7f"/>
+    <text x="458" y="320">•</text>
+
+    <line x1="466" y1="315" x2="520" y2="315" stroke="#2a4d7f" stroke-width="1.8" marker-end="url(#arr)"/>
+    <rect x="524" y="301" width="52" height="28" fill="#fff" stroke="#2a4d7f"/>
+    <text x="550" y="320" font-weight="bold">3</text>
+    <rect x="576" y="301" width="44" height="28" fill="#fff" stroke="#2a4d7f"/>
+    <text x="598" y="320">∧</text>
+
+    <line x1="302" y1="351" x2="380" y2="351" stroke="#2a4d7f" stroke-width="1.8" marker-end="url(#arr)"/>
+    <rect x="384" y="337" width="52" height="28" fill="#fff" stroke="#2a4d7f"/>
+    <text x="410" y="356" font-weight="bold">3</text>
+    <rect x="436" y="337" width="44" height="28" fill="#fff" stroke="#2a4d7f"/>
+    <text x="458" y="356">∧</text>
+  </g>
+
+  <text x="560" y="392" text-anchor="middle" font-size="13" fill="#2a4d7f">建表输入边 &lt;u, k&gt; 时顺手执行 A[k].indegree++</text>
+  <text x="560" y="412" text-anchor="middle" font-size="13" fill="#555">删出边只需令后继 k 的入度减 1，不真的释放边表节点</text>
+
+  <text x="397" y="448" text-anchor="middle" font-size="12" fill="#777">讲义教学重绘示意图，用于展示数据结构字段布局与工程权衡。</text>
+</svg>

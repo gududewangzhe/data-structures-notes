@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="794" viewBox="0 0 794 430" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c03030"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2a4d7f"/>
+    </marker>
+  </defs>
+  <rect width="794" height="430" fill="#ffffff"/>
+  <text x="397" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#1a1a1a">空间优化：静态链栈复用 indegree 域（变废为宝）</text>
+  <text x="397" y="54" text-anchor="middle" font-size="13" fill="#555">当顶点入度减为 0 后，indegree 域不再参与计数，直接改作链栈指针存放下一零入度顶点下标（0 为空栈哨兵）</text>
+
+  <!-- 左侧：表头数组复用状态 -->
+  <rect x="24" y="74" width="380" height="316" rx="10" fill="#f4f8ff" stroke="#7a9cc6" stroke-width="1.5"/>
+  <text x="214" y="100" text-anchor="middle" font-size="15" font-weight="bold" fill="#2a4d7f">表头数组 A[1..6]（依课堂下标示例：2, 5, 6 零入度）</text>
+
+  <g font-size="13" text-anchor="middle">
+    <!-- 栈顶指针 -->
+    <rect x="52" y="114" width="60" height="28" rx="5" fill="#fff3f3" stroke="#c03030" stroke-width="1.6"/>
+    <text x="82" y="133" font-weight="bold" fill="#c03030">top = 6</text>
+
+    <!-- 列标题 -->
+    <text x="155" y="133" font-weight="bold" fill="#555">下标</text>
+    <text x="215" y="133" font-weight="bold" fill="#2a4d7f">vertex</text>
+    <text x="315" y="133" font-weight="bold" fill="#c03030">indegree（复用后）</text>
+
+    <!-- 6行 -->
+    <text x="155" y="164" fill="#555">1</text>
+    <rect x="185" y="146" width="60" height="28" fill="#fff" stroke="#888"/>
+    <text x="215" y="165">v₁</text>
+    <rect x="245" y="146" width="135" height="28" fill="#fff" stroke="#888"/>
+    <text x="312" y="165" fill="#666">非零入度（如 1）</text>
+
+    <text x="155" y="198" font-weight="bold" fill="#c03030">2</text>
+    <rect x="185" y="180" width="60" height="28" fill="#e6f5ea" stroke="#2e6b40" stroke-width="1.6"/>
+    <text x="215" y="199" font-weight="bold">A</text>
+    <rect x="245" y="180" width="135" height="28" fill="#fff3f3" stroke="#c03030" stroke-width="1.6"/>
+    <text x="312" y="199" font-weight="bold" fill="#c03030">0（栈底哨兵）</text>
+
+    <text x="155" y="232" fill="#555">3</text>
+    <rect x="185" y="214" width="60" height="28" fill="#fff" stroke="#888"/>
+    <text x="215" y="233">v₃</text>
+    <rect x="245" y="214" width="135" height="28" fill="#fff" stroke="#888"/>
+    <text x="312" y="233" fill="#666">非零入度（如 2）</text>
+
+    <text x="155" y="266" fill="#555">4</text>
+    <rect x="185" y="248" width="60" height="28" fill="#fff" stroke="#888"/>
+    <text x="215" y="267">v₄</text>
+    <rect x="245" y="248" width="135" height="28" fill="#fff" stroke="#888"/>
+    <text x="312" y="267" fill="#666">非零入度（如 1）</text>
+
+    <text x="155" y="300" font-weight="bold" fill="#c03030">5</text>
+    <rect x="185" y="282" width="60" height="28" fill="#e6f5ea" stroke="#2e6b40" stroke-width="1.6"/>
+    <text x="215" y="301" font-weight="bold">B</text>
+    <rect x="245" y="282" width="135" height="28" fill="#fff3f3" stroke="#c03030" stroke-width="1.6"/>
+    <text x="312" y="301" font-weight="bold" fill="#c03030">2（指向 A）</text>
+
+    <text x="155" y="334" font-weight="bold" fill="#c03030">6</text>
+    <rect x="185" y="316" width="60" height="28" fill="#e6f5ea" stroke="#2e6b40" stroke-width="1.6"/>
+    <text x="215" y="335" font-weight="bold">C</text>
+    <rect x="245" y="316" width="135" height="28" fill="#fff3f3" stroke="#c03030" stroke-width="1.6"/>
+    <text x="312" y="335" font-weight="bold" fill="#c03030">5（指向 B）</text>
+
+    <!-- 指针箭头 -->
+    <path d="M 82 142 L 82 330 L 140 330" stroke="#c03030" stroke-width="1.8" fill="none" marker-end="url(#arr-r)"/>
+  </g>
+  <text x="214" y="372" text-anchor="middle" font-size="13" fill="#2a4d7f">链栈逻辑顺序：top(6:C) → 5:B → 2:A → 0(空)</text>
+
+  <!-- 右侧：入栈与出栈核心代码对照 -->
+  <rect x="424" y="74" width="346" height="316" rx="10" fill="#f2fbf4" stroke="#5aa06a" stroke-width="1.5"/>
+  <text x="597" y="100" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e6b40">入栈与出栈的两行关键操作</text>
+
+  <rect x="442" y="118" width="310" height="114" rx="8" fill="#ffffff" stroke="#5aa06a" stroke-width="1.2"/>
+  <text x="597" y="142" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e6b40">① 入栈（顶点 i 变为零入度时）</text>
+  <text x="462" y="168" font-size="13" font-family="'Consolas','Courier New',monospace" fill="#1a1a1a">A[i].indegree = top;</text>
+  <text x="462" y="190" font-size="13" font-family="'Consolas','Courier New',monospace" fill="#1a1a1a">top = i;</text>
+  <text x="462" y="216" font-size="12" fill="#555">依次压入 2, 5, 6 后：2→0，5→2，6→5，top=6</text>
+
+  <rect x="442" y="246" width="310" height="124" rx="8" fill="#ffffff" stroke="#c03030" stroke-width="1.2"/>
+  <text x="597" y="270" text-anchor="middle" font-size="14" font-weight="bold" fill="#c03030">② 出栈（弹出栈顶元素到 u）</text>
+  <text x="462" y="296" font-size="13" font-family="'Consolas','Courier New',monospace" fill="#1a1a1a">u = top;</text>
+  <text x="462" y="318" font-size="13" font-family="'Consolas','Courier New',monospace" fill="#1a1a1a">top = A[top].indegree;</text>
+  <text x="462" y="344" font-size="12" fill="#555">弹出 C(6) 后：u=6，top 沿 6 的链路跳回 5(B)</text>
+  <text x="462" y="362" font-size="12" fill="#c03030">额外栈空间：O(1)（仅 1 个整型变量 top）</text>
+
+  <text x="397" y="414" text-anchor="middle" font-size="12" fill="#777">注：采用 1..n 下标编码以保留 0 作为空栈哨兵；若用 0..n-1 下标则应以 -1 为空栈哨兵。</text>
+</svg>
