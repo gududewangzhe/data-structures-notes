@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="794" viewBox="0 0 794 472" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2a4d7f"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c03030"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e6b40"/>
+    </marker>
+  </defs>
+
+  <rect width="794" height="472" fill="#ffffff"/>
+  <text x="397" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#1a1a1a">直接插入排序“原始模型”：基 1 向量与三步插入过程</text>
+  <text x="397" y="54" text-anchor="middle" font-size="13" fill="#555">基 1 存储（R[0] 不用），严格区分 R' 与 R''，通过“取出即删除 → j 前扫右移 → x 归位”完成插入</text>
+
+  <!-- 上半区：内存状态与三步插入过程 -->
+  <rect x="24" y="70" width="746" height="270" rx="10" fill="#fafcff" stroke="#7a9cc6" stroke-width="1.5"/>
+  <text x="397" y="92" text-anchor="middle" font-size="15" font-weight="bold" fill="#2a4d7f">第 i 趟插入（i = 2..n）时向量 R[0..n] 内存状态</text>
+
+  <!-- 区域括号（R'）置于最上方 -->
+  <path d="M 104 120 L 104 113 L 408 113 L 408 120" fill="none" stroke="#2a4d7f" stroke-width="1.4"/>
+  <text x="256" y="109" text-anchor="middle" font-size="12" font-weight="bold" fill="#2a4d7f">已排序区 R'（R[1..i-1]，共 i-1 个）</text>
+
+  <!-- ② j 前扫放在向量上方，避免与下方 ③ 归位路径交叉 -->
+  <line x1="374" y1="142" x2="244" y2="142" stroke="#2e6b40" stroke-width="1.8" marker-end="url(#arr-g)"/>
+  <text x="309" y="136" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#2e6b40">② j 前扫：j &gt;= 1 &amp;&amp; R[j] &gt; x</text>
+
+  <!-- ① 取出即删除箭头：从 R[i] 上方优雅弧线连到 x -->
+  <path d="M 445 148 Q 536 112 624 158" fill="none" stroke="#c03030" stroke-width="1.8" marker-end="url(#arr-r)"/>
+  <text x="536" y="124" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#c03030">① 取出即删除（腾空防踩脚）</text>
+
+  <!-- 向量格子 y=150..194 (高度44) -->
+  <!-- R[0] -->
+  <rect x="42" y="150" width="58" height="44" rx="4" fill="#f0f0f0" stroke="#999" stroke-dasharray="4 3" stroke-width="1.3"/>
+  <text x="71" y="170" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#777">R[0]</text>
+  <text x="71" y="186" text-anchor="middle" font-size="11" fill="#888">不用</text>
+  <text x="71" y="210" text-anchor="middle" font-size="11" fill="#777">原始模型</text>
+  <text x="71" y="223" text-anchor="middle" font-size="11" fill="#777">不存数据</text>
+
+  <!-- R[1] -->
+  <rect x="104" y="150" width="56" height="44" rx="4" fill="#e6f0ff" stroke="#2a4d7f" stroke-width="1.4"/>
+  <text x="132" y="177" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">R[1]</text>
+
+  <!-- ... -->
+  <rect x="160" y="150" width="44" height="44" rx="4" fill="#e6f0ff" stroke="#2a4d7f" stroke-width="1.4"/>
+  <text x="182" y="177" text-anchor="middle" font-size="13" fill="#2a4d7f">…</text>
+
+  <!-- R[j] -->
+  <rect x="204" y="150" width="66" height="44" rx="4" fill="#e6f5ea" stroke="#2e6b40" stroke-width="1.8"/>
+  <text x="237" y="172" text-anchor="middle" font-size="13" font-weight="bold" fill="#2e6b40">R[j]</text>
+  <text x="237" y="188" text-anchor="middle" font-size="10.5" fill="#2e6b40">≤ x 时停</text>
+
+  <!-- R[j+1] -->
+  <rect x="270" y="150" width="70" height="44" rx="4" fill="#e6f0ff" stroke="#2a4d7f" stroke-width="1.4"/>
+  <text x="305" y="172" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">R[j+1]</text>
+  <text x="305" y="188" text-anchor="middle" font-size="10.5" fill="#c03030">x 归位处</text>
+
+  <!-- R[i-1] -->
+  <rect x="340" y="150" width="68" height="44" rx="4" fill="#e6f0ff" stroke="#2a4d7f" stroke-width="1.4"/>
+  <text x="374" y="172" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">R[i-1]</text>
+  <text x="374" y="188" text-anchor="middle" font-size="10.5" fill="#555">j 初值</text>
+
+  <!-- R[i] 腾空成虚线空位 -->
+  <rect x="412" y="150" width="66" height="44" rx="4" fill="#fff5f5" stroke="#c03030" stroke-dasharray="5 3" stroke-width="1.8"/>
+  <text x="445" y="171" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#c03030">R[i]</text>
+  <text x="445" y="187" text-anchor="middle" font-size="11" fill="#c03030">(空位)</text>
+
+  <!-- R'' 无序区 -->
+  <rect x="482" y="150" width="96" height="44" rx="4" fill="#f5f5f5" stroke="#888" stroke-width="1.3"/>
+  <text x="530" y="177" text-anchor="middle" font-size="12.5" fill="#444">R[i+1]..R[n]</text>
+  <path d="M 482 199 L 482 206 L 578 206 L 578 199" fill="none" stroke="#777" stroke-width="1.3"/>
+  <text x="530" y="220" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#555">无序区 R''</text>
+
+  <!-- 右侧临时变量 x -->
+  <text x="688" y="140" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#c03030">临时变量 x</text>
+  <rect x="626" y="150" width="124" height="44" rx="8" fill="#fff0f0" stroke="#c03030" stroke-width="2"/>
+  <text x="688" y="177" text-anchor="middle" font-size="14" font-weight="bold" fill="#c03030">x = R[i]</text>
+
+  <!-- 高者右移小弧线：R[i-1] -> R[i] -->
+  <path d="M 378 196 Q 411 214 442 197" fill="none" stroke="#2a4d7f" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-b)"/>
+  <text x="410" y="220" text-anchor="middle" font-size="11" fill="#2a4d7f">高者右移</text>
+
+  <!-- ③ 归位正交路径：完全无交叉 -->
+  <path d="M 688 194 L 688 240 L 305 240 L 305 197" fill="none" stroke="#c03030" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-r)"/>
+  <text x="498" y="235" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#c03030">③ 停下时落入：R[j+1] = x</text>
+
+  <!-- 上半区底部三步流程卡 -->
+  <rect x="42" y="256" width="224" height="72" rx="7" fill="#ffffff" stroke="#7a9cc6" stroke-width="1.2"/>
+  <text x="154" y="276" text-anchor="middle" font-size="13" font-weight="bold" fill="#2a4d7f">第一步：准备阶段</text>
+  <text x="54" y="296" font-size="12" font-family="'Consolas','Courier New',monospace" fill="#1a1a1a">x = R[i]; j = i - 1;</text>
+  <text x="54" y="316" font-size="11.5" fill="#555">待插元素出列进 x，R[i] 变空位</text>
+
+  <rect x="284" y="256" width="242" height="72" rx="7" fill="#ffffff" stroke="#5aa06a" stroke-width="1.2"/>
+  <text x="405" y="276" text-anchor="middle" font-size="13" font-weight="bold" fill="#2e6b40">第二步：边比较边移动</text>
+  <text x="296" y="296" font-size="11.5" font-family="'Consolas','Courier New',monospace" fill="#1a1a1a">while (j&gt;=1 &amp;&amp; R[j]&gt;x)</text>
+  <text x="296" y="316" font-size="11.5" font-family="'Consolas','Courier New',monospace" fill="#1a1a1a">  { R[j+1]=R[j]; j--; }</text>
+
+  <rect x="544" y="256" width="208" height="72" rx="7" fill="#ffffff" stroke="#c03030" stroke-width="1.2"/>
+  <text x="648" y="276" text-anchor="middle" font-size="13" font-weight="bold" fill="#c03030">第三步：插入归位</text>
+  <text x="556" y="296" font-size="12" font-family="'Consolas','Courier New',monospace" fill="#c03030" font-weight="bold">R[j + 1] = x;</text>
+  <text x="556" y="316" font-size="11.5" fill="#555">共 n-1 趟，插在 j 后面</text>
+
+  <!-- 下半区：原始模型 vs 下节预习·改进模型 -->
+  <rect x="24" y="352" width="366" height="104" rx="9" fill="#f2fbf4" stroke="#5aa06a" stroke-width="1.5"/>
+  <text x="207" y="376" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#2e6b40">原始模型（本节重点 · 希尔排序等之基础）</text>
+  <text x="40" y="399" font-size="12.5" fill="#333">• 基 1 存储：<tspan font-weight="bold">R[0] 闲置不用</tspan>，记录存 R[1..n]</text>
+  <text x="40" y="420" font-size="12.5" fill="#333">• 另开临时变量 <tspan font-weight="bold" fill="#c03030">x = R[i]</tspan> 暂存待插记录</text>
+  <text x="40" y="441" font-size="12.5" fill="#333">• 扫描循环必须判防越界：<tspan font-weight="bold">j &gt;= 1 &amp;&amp; R[j] &gt; x</tspan></text>
+
+  <rect x="404" y="352" width="366" height="104" rx="9" fill="#fffaf0" stroke="#c9a55a" stroke-width="1.5"/>
+  <text x="587" y="376" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#8a5a00">下节预习 · 改进模型（教材常见监视哨版）</text>
+  <text x="420" y="399" font-size="12.5" fill="#333">• 借用闲置的 <tspan font-weight="bold" fill="#8a5a00">R[0] 充当“监视哨”</tspan>，取代临时变量 x</text>
+  <text x="420" y="420" font-size="12.5" fill="#333">• 每趟先令 <tspan font-weight="bold">R[0] = R[i]</tspan>，扫到 R[0] 必会停下</text>
+  <text x="420" y="441" font-size="12.5" fill="#333">• 省去 j &gt;= 1 判界条件：仅需 <tspan font-weight="bold">R[j] &gt; R[0]</tspan></text>
+</svg>

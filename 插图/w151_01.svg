@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="794" viewBox="0 0 794 460" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2a4d7f"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c03030"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e6b40"/>
+    </marker>
+  </defs>
+
+  <rect width="794" height="460" fill="#ffffff"/>
+  <text x="397" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#1a1a1a">Dijkstra 存储实现细节与 path[] 借栈回溯路径</text>
+  <text x="397" y="54" text-anchor="middle" font-size="13" fill="#555">6 顶点课堂实例（源点 V₁）最终状态、collected 省数组技巧与借栈倒推还原路径</text>
+
+  <!-- 左侧：6顶点最终状态表 -->
+  <rect x="24" y="72" width="332" height="368" rx="10" fill="#fafcff" stroke="#7a9cc6" stroke-width="1.5"/>
+  <text x="190" y="98" text-anchor="middle" font-size="15" font-weight="bold" fill="#2a4d7f">6 顶点最终状态表（源点 V₁）</text>
+
+  <!-- 表头 -->
+  <g font-size="13" font-weight="bold" fill="#333" text-anchor="middle">
+    <text x="64" y="126">顶点</text>
+    <text x="134" y="126">dist[]</text>
+    <text x="210" y="126">path[]</text>
+    <text x="296" y="126">collected[]</text>
+  </g>
+  <line x1="38" y1="135" x2="342" y2="135" stroke="#7a9cc6" stroke-width="1.2"/>
+
+  <!-- 路径高亮底色条（V1, V4, V5, V6） -->
+  <rect x="38" y="142" width="304" height="30" rx="4" fill="#eef5ff"/>
+  <rect x="38" y="247" width="304" height="30" rx="4" fill="#fff4f4"/>
+  <rect x="38" y="282" width="304" height="30" rx="4" fill="#fff4f4"/>
+  <rect x="38" y="317" width="304" height="40" rx="4" fill="#fff0f0" stroke="#e5a0a0" stroke-width="1"/>
+
+  <g font-size="13" text-anchor="middle" fill="#1a1a1a">
+    <!-- V1 -->
+    <text x="64" y="162" font-weight="bold" fill="#2a4d7f">V₁</text>
+    <text x="134" y="162" font-weight="bold" fill="#2a4d7f">0</text>
+    <text x="210" y="162" font-weight="bold" fill="#2a4d7f">0</text>
+    <text x="296" y="162" fill="#2e6b40">true (源点)</text>
+
+    <!-- V2 -->
+    <text x="64" y="197" fill="#777">V₂</text>
+    <text x="134" y="197" fill="#777">∞</text>
+    <text x="210" y="197" fill="#777">0</text>
+    <text x="296" y="197" fill="#777">true (末轮)</text>
+
+    <!-- V3 -->
+    <text x="64" y="232" font-weight="bold">V₃</text>
+    <text x="134" y="232">10</text>
+    <text x="210" y="232">1</text>
+    <text x="296" y="232" fill="#2e6b40">true (第1轮)</text>
+
+    <!-- V4 -->
+    <text x="64" y="267" font-weight="bold" fill="#c03030">V₄</text>
+    <text x="134" y="267" font-weight="bold">50</text>
+    <text x="210" y="267" font-weight="bold" fill="#c03030">5</text>
+    <text x="296" y="267" fill="#2e6b40">true (第3轮)</text>
+
+    <!-- V5 -->
+    <text x="64" y="302" font-weight="bold" fill="#c03030">V₅</text>
+    <text x="134" y="302" font-weight="bold">30</text>
+    <text x="210" y="302" font-weight="bold" fill="#c03030">1</text>
+    <text x="296" y="302" fill="#2e6b40">true (第2轮)</text>
+
+    <!-- V6 -->
+    <text x="64" y="335" font-weight="bold" fill="#c03030">V₆</text>
+    <text x="134" y="335" font-weight="bold" fill="#c03030">60</text>
+    <text x="210" y="335" font-weight="bold" fill="#c03030">4</text>
+    <text x="296" y="335" fill="#2e6b40">true (第4轮)</text>
+    <text x="190" y="352" font-size="11" fill="#8a5a00">注：数学计算 50+10=60（课堂PPT曾误印70）</text>
+  </g>
+
+  <line x1="38" y1="370" x2="342" y2="370" stroke="#7a9cc6" stroke-width="1"/>
+  <text x="190" y="392" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#2a4d7f">收录顺序：V₁ → V₃ → V₅ → V₄ → V₆ → V₂</text>
+  <text x="190" y="414" text-anchor="middle" font-size="12" fill="#555">path[i] 记录 i 号顶点的直接前驱（走法父节点）</text>
+
+  <!-- 右上：省掉 collected 的等价技巧对比卡片 -->
+  <rect x="372" y="72" width="398" height="136" rx="10" fill="#fffaf0" stroke="#c9a55a" stroke-width="1.5"/>
+  <text x="571" y="96" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#8a5a00">省掉 collected[] 的等价技巧：path 初值置 -1</text>
+
+  <rect x="384" y="106" width="181" height="90" rx="7" fill="#ffffff" stroke="#7a9cc6" stroke-width="1.2"/>
+  <text x="474" y="126" text-anchor="middle" font-size="13" font-weight="bold" fill="#2a4d7f">常规写法（课堂PPT）</text>
+  <text x="394" y="147" font-size="12" fill="#333">• 另开 bool collected[]</text>
+  <text x="394" y="166" font-size="12" fill="#333">• path[] 初值全部置 0</text>
+  <text x="394" y="185" font-size="12" fill="#555">• 判 collected[i] == false</text>
+
+  <rect x="577" y="106" width="181" height="90" rx="7" fill="#ffffff" stroke="#5aa06a" stroke-width="1.2"/>
+  <text x="667" y="126" text-anchor="middle" font-size="13" font-weight="bold" fill="#2e6b40">省空间等价写法</text>
+  <text x="586" y="147" font-size="11.5" fill="#333">• 省去 collected[] 数组</text>
+  <text x="586" y="166" font-size="11.5" fill="#c03030" font-weight="bold">• path[] 初值全部置 -1</text>
+  <text x="586" y="185" font-size="11.5" fill="#333">• 收录置 0/前驱，判 != -1</text>
+
+  <!-- 右下：借栈回溯 V1 -> V6 -->
+  <rect x="372" y="220" width="398" height="220" rx="10" fill="#f2fbf4" stroke="#5aa06a" stroke-width="1.5"/>
+  <text x="571" y="246" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e6b40">借栈回溯最短路径（以 V₁ → V₆ 为例）</text>
+
+  <!-- 左侧回溯入栈步骤 -->
+  <g font-size="12.5" fill="#1a1a1a">
+    <rect x="386" y="262" width="222" height="26" rx="5" fill="#ffffff" stroke="#7a9cc6" stroke-width="1.1"/>
+    <text x="396" y="280">① 终点 <tspan font-weight="bold" fill="#c03030">6</tspan> → <tspan font-weight="bold" fill="#2a4d7f">push(6)</tspan></text>
+
+    <rect x="386" y="294" width="222" height="26" rx="5" fill="#ffffff" stroke="#7a9cc6" stroke-width="1.1"/>
+    <text x="396" y="312">② <tspan font-weight="bold">path[6] = 4</tspan> → <tspan font-weight="bold" fill="#2a4d7f">push(4)</tspan></text>
+
+    <rect x="386" y="326" width="222" height="26" rx="5" fill="#ffffff" stroke="#7a9cc6" stroke-width="1.1"/>
+    <text x="396" y="344">③ <tspan font-weight="bold">path[4] = 5</tspan> → <tspan font-weight="bold" fill="#2a4d7f">push(5)</tspan></text>
+
+    <rect x="386" y="358" width="222" height="26" rx="5" fill="#ffffff" stroke="#5aa06a" stroke-width="1.2"/>
+    <text x="396" y="376">④ <tspan font-weight="bold">path[5] = 1</tspan> → <tspan font-weight="bold" fill="#2e6b40">push(1)</tspan>（源点止）</text>
+  </g>
+
+  <!-- 入栈箭头指向右侧栈 -->
+  <line x1="610" y1="368" x2="656" y2="290" stroke="#2e6b40" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-g)"/>
+  <text x="628" y="316" text-anchor="end" font-size="11" fill="#2e6b40" font-weight="bold">入栈</text>
+
+  <!-- 右侧栈示意图 -->
+  <text x="702" y="266" text-anchor="middle" font-size="12" font-weight="bold" fill="#2a4d7f">回溯栈 (TOP↑)</text>
+  <polyline points="660,274 660,386 744,386 744,274" fill="none" stroke="#2a4d7f" stroke-width="2"/>
+
+  <rect x="668" y="278" width="68" height="23" rx="4" fill="#e6f5ea" stroke="#2e6b40" stroke-width="1.3"/>
+  <text x="702" y="294" text-anchor="middle" font-size="13" font-weight="bold" fill="#2e6b40">1 (栈顶)</text>
+
+  <rect x="668" y="305" width="68" height="23" rx="4" fill="#eef5ff" stroke="#7a9cc6"/>
+  <text x="702" y="321" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">5</text>
+
+  <rect x="668" y="332" width="68" height="23" rx="4" fill="#eef5ff" stroke="#7a9cc6"/>
+  <text x="702" y="348" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">4</text>
+
+  <rect x="668" y="359" width="68" height="23" rx="4" fill="#fff0f0" stroke="#c03030"/>
+  <text x="702" y="375" text-anchor="middle" font-size="13" font-weight="bold" fill="#c03030">6 (栈底)</text>
+
+  <!-- 底部出栈结果 -->
+  <rect x="386" y="396" width="370" height="32" rx="6" fill="#ffffff" stroke="#c03030" stroke-width="1.4"/>
+  <text x="571" y="417" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#c03030">依次出栈得正向最短路径：1 → 5 → 4 → 6（长度 60）</text>
+</svg>
